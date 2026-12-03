@@ -1,0 +1,14 @@
+# Fixed truth-jet DSTs: one job per 10 segments (about 50 min).   condor_submit -append 'sample=jet30' truthjets.job
+initialDir     = /sphenix/user/tmengel/truthjet_reco/production
+Universe       = vanilla
+Executable     = $(initialDir)/run_truthjets.sh
+request_memory = 2GB
+priority       = 30
+batch_name     = truthjets_$(sample)
+nseg           = 10
+first          = $(Process) * $(nseg)
+Output         = $(initialDir)/logs/$(sample)_$(Process).out
+Error          = $(initialDir)/logs/$(sample)_$(Process).err
+Log            = /tmp/condorjob-tmengel-truthjets.log
+Arguments      = "$(sample) $INT(first) $(nseg)"
+Queue 1500

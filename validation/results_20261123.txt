@@ -1,0 +1,26 @@
+TruthJetFixer validation, 2026-11-23, release new.15, segment 100 of the MDC2 run-31 Au+Au-embedded samples (validation/run_validation.sh)
+
+jet30 (affected production), reference = PPG14 rebuilt-truth skim of the same segment:
+TruthJetFixer::End - 200 events, 73.395 sPHENIX primaries per event used; generator particles added: 470 in 171 events (pid: count, 311: 193, -311: 187, 221: 90)
+TruthJetFixer::End - 200 events, 73.395 sPHENIX primaries per event used; generator particles added: 0 in 0 events
+CHECK DST_SCALED_jet30_hijing31_pass2-00100.root, R = 0.3 jets above 1.0 GeV, 200 events
+CHECK 1. standard input rebuilt == DST jets: 200 / 200 events identical (max relative pT difference 0)
+CHECK 2. fixed == reference: 188 / 188 matched events identical (max relative pT difference 1.5e-07)
+CHECK 3. fixed differs from the DST jets in 142 / 200 events; jets 1787 (DST) -> 1858 (fixed)
+
+jet10 (not affected):
+TruthJetFixer::End - 200 events, 79.56 sPHENIX primaries per event used; generator particles added: 0 in 0 events
+TruthJetFixer::End - 200 events, 79.56 sPHENIX primaries per event used; generator particles added: 0 in 0 events
+CHECK DST_SCALED_jet10_hijing31_pass2-00100.root, R = 0.3 jets above 1.0 GeV, 200 events
+CHECK 1. standard input rebuilt == DST jets: 200 / 200 events identical (max relative pT difference 0)
+CHECK 3. fixed differs from the DST jets in 0 / 200 events; jets 2007 (DST) -> 2007 (fixed)
+
+jet20 (affected production), reference = PPG14 rebuilt-truth skim of the same segment:
+TruthJetFixer::End - 200 events, 72.765 sPHENIX primaries per event used; generator particles added: 490 in 178 events (pid: count, 311: 207, -311: 191, 221: 92)
+TruthJetFixer::End - 200 events, 72.765 sPHENIX primaries per event used; generator particles added: 0 in 0 events
+CHECK DST_SCALED_jet20_hijing31_pass2-00100.root, R = 0.3 jets above 1.0 GeV, 200 events
+CHECK 1. standard input rebuilt == DST jets: 200 / 200 events identical (max relative pT difference 0)
+CHECK 2. fixed == reference: 191 / 191 matched events identical (max relative pT difference 1.2e-07)
+CHECK 3. fixed differs from the DST jets in 145 / 200 events; jets 1858 (DST) -> 1957 (fixed)
+
+Build test (source only, not run): compiles and links in ana.582 and in new (new.5 on 2026-11-23).
